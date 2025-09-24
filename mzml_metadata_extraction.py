@@ -159,6 +159,13 @@ def main() -> None:
         include_spectra=args.spectra,
         include_chromatograms=args.chromatograms,
     )
+    output_directory = "/home/mgeorge/testproject/meta_result"          # no trailing slash needed
+    output_file_name = os.path.splitext(args.mzml_file)[0] + '_metadata.json'
+
+    output_file_path = os.path.join(output_directory, output_file_name)
+    with open( output_file_path , "w", encoding="utf-8") as f:
+            for chunk in json.JSONEncoder(indent=2, ensure_ascii=False).iterencode(meta):
+                f.write(chunk)
     json.dump(meta, sys.stdout, indent=2)
     log.info("Metadata extracted successfully.")
 
