@@ -10,7 +10,7 @@ import json
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
-
+import os
 from lxml import etree
 from rich.logging import RichHandler
 import logging
